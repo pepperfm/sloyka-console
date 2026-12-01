@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace Sloyka\Console\Generators;
 
-/* No ORM, repository interface or dependency is implied by a class name. */
+/*
+ * No ORM, repository interface or dependency is implied by a class name.
+ */
 final class PhpScaffold
 {
-    /** @return array<string, non-empty-list<string>> */
+    /**
+     * @return array<string, non-empty-list<string>>
+     */
     public static function kinds(): array
     {
         return [
@@ -27,24 +31,26 @@ final class PhpScaffold
         $class = $parts[array_key_last($parts)];
         $namespace = implode('\\', ['App', ...$base, ...array_slice($parts, 0, -1)]);
         $declaration = match ($kind) {
-            'middleware' => 'final class ' . $class . ' implements \Sloyka\Http\Middleware',
-            'dto' => 'final readonly class ' . $class,
-            default => 'final class ' . $class,
+            'middleware' => "final class $class implements \\Sloyka\\Http\\MiddlewareContract",
+            'dto' => "final readonly class $class",
+            default => "final class $class",
         };
         $body = match ($kind) {
             'controller' => <<<'PHP'
-    public function __invoke(): \Symfony\Component\HttpFoundation\Response
-    {
-        return new \Symfony\Component\HttpFoundation\Response('');
-    }
-PHP,
+                    public function __invoke(): \Symfony\Component\HttpFoundation\Response
+                    {
+                        return new \Symfony\Component\HttpFoundation\Response('');
+                    }
+                PHP,
             'middleware' => <<<'PHP'
-    /** @param \Closure(\Symfony\Component\HttpFoundation\Request): \Symfony\Component\HttpFoundation\Response $next */
-    public function handle(\Symfony\Component\HttpFoundation\Request $request, \Closure $next): \Symfony\Component\HttpFoundation\Response
-    {
-        return $next($request);
-    }
-PHP,
+                    /**
+                     * @param \Closure(\Symfony\Component\HttpFoundation\Request): \Symfony\Component\HttpFoundation\Response $next
+                     */
+                    public function handle(\Symfony\Component\HttpFoundation\Request $request, \Closure $next): \Symfony\Component\HttpFoundation\Response
+                    {
+                        return $next($request);
+                    }
+                PHP,
             default => '',
         };
         $source = "<?php\n\ndeclare(strict_types=1);\n\nnamespace " . $namespace . ";\n\n"

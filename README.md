@@ -44,7 +44,7 @@ Targets:
 | make:dto | app/DTO |
 | make:page (Vue only) | resources/js/Pages |
 
-Controller has an invokable HTTP Response stub (register explicitly as [Controller::class, '__invoke']), middleware implements the actual HTTP Middleware interface, DTO is a plain readonly class; model/service/repository are plain PHP classes without ORM, properties or mandatory interfaces. Vue page is a minimal Nuxt UI component. There is no automatic routing, registry or export editing: register a route to a controller, add the page name in routes/pages.php and return Page::render('Admin/Dashboard'). For typed props, implement PageProps in a DTO, register the class with the page and select it explicitly in type-exports.php; run php bake types:generate. Literal pages require no typed export.
+Controller has an invokable HTTP Response stub (register explicitly as [Controller::class, '__invoke']), middleware implements the actual HTTP `MiddlewareContract` interface, DTO is a plain readonly class; model/service/repository are plain PHP classes without ORM, properties or mandatory interfaces. Vue page is a minimal Nuxt UI component. There is no automatic routing, registry or export editing: register a route to a controller, add the page name in routes/pages.php and return Page::render('Admin/Dashboard'). For typed props, implement `PagePropsContract` in a DTO, register the class with the page and select it explicitly in type-exports.php; run php bake types:generate. Literal pages require no typed export.
 
 ## Filesystem safety
 
@@ -54,4 +54,4 @@ The threat model is an owner-controlled project, not a hostile directory concurr
 
 New applications with bootstrap/app.php use package-owned Runtime scripts for the local server, type generation and migrations. No application-level router.php or bin scripts are required. The application owns the front controller, module composition, route/export declarations and database configuration. Bake reports the installed Composer package version.
 
-Source snapshot: 762950aad61f1771395d15bf786bf33dac7b4792
+Source snapshot: b4c9f4b9c0476c2bf65d14b435b8a3443692e069

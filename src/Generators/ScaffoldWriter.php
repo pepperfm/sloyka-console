@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace Sloyka\Console\Generators;
 
-/* Owner-controlled application tree; exclusive creation, no hostile-writer race guarantee. */
+/*
+ * Owner-controlled application tree; exclusive creation, no hostile-writer race guarantee.
+ */
 final class ScaffoldWriter
 {
     private readonly string $root;
+
     private readonly int $owner;
 
     public function __construct(string $root)
@@ -57,7 +60,7 @@ final class ScaffoldWriter
             foreach ($directories as $index => $segment) {
                 $this->assertDirectories($known);
                 $this->assertCase($path, $segment);
-                $path .= '/' . $segment;
+                $path .= "/$segment";
                 clearstatcache(true, $path);
                 if (@lstat($path) === false) {
                     if ($index === 0 || !@mkdir($path, 0700)) {
@@ -70,7 +73,7 @@ final class ScaffoldWriter
             $this->assertDirectories($known);
             $name = $leaf . $extension;
             $this->assertCase($path, $name);
-            $file = $path . '/' . $name;
+            $file = "$path/$name";
             clearstatcache(true, $file);
             if (@lstat($file) !== false) {
                 throw new \RuntimeException('Target already exists; nothing overwritten.');
@@ -120,7 +123,9 @@ final class ScaffoldWriter
         }
     }
 
-    /** @return array{int, int} */
+    /**
+     * @return array{int, int}
+     */
     private function directoryIdentity(string $path): array
     {
         clearstatcache(true, $path);
@@ -140,6 +145,7 @@ final class ScaffoldWriter
 
     /**
      * @param array<mixed>|false $stat
+     *
      * @return array{int, int}
      */
     private function fileIdentity(array|false $stat): array
@@ -156,7 +162,9 @@ final class ScaffoldWriter
         return [$stat['dev'], $stat['ino']];
     }
 
-    /** @param array<string, array{int, int}> $known */
+    /**
+     * @param array<string, array{int, int}> $known
+     */
     private function assertDirectories(array $known): void
     {
         foreach ($known as $path => $identity) {
@@ -166,7 +174,9 @@ final class ScaffoldWriter
         }
     }
 
-    /** @param array<string, array{int, int}> $known */
+    /**
+     * @param array<string, array{int, int}> $known
+     */
     private function directoriesUnchanged(array $known): bool
     {
         try {
@@ -178,7 +188,9 @@ final class ScaffoldWriter
         }
     }
 
-    /** @param array{int, int} $identity */
+    /**
+     * @param array{int, int} $identity
+     */
     private function sameDirectory(string $path, array $identity): bool
     {
         try {
@@ -188,7 +200,9 @@ final class ScaffoldWriter
         }
     }
 
-    /** @param array{int, int} $identity */
+    /**
+     * @param array{int, int} $identity
+     */
     private function sameFile(string $path, array $identity): bool
     {
         clearstatcache(true, $path);
