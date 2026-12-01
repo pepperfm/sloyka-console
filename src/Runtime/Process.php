@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Console;
+namespace Sloyka\Console\Runtime;
+
+use Sloyka\Console\Bake;
 
 /*
  * Replace Bake with the selected process; no supervisor.

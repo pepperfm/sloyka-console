@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Console;
+namespace Sloyka\Console\Skills;
 
 use Composer\InstalledVersions;
 
@@ -31,7 +31,7 @@ final class AiSkills
         $sources = [];
         foreach (self::MODULES as $module => $names) {
             $package = "pepperfm/sloyka-$module";
-            $root = $module === 'console' ? dirname(__DIR__) : (
+            $root = $module === 'console' ? dirname(__DIR__, 2) : (
                 InstalledVersions::isInstalled($package) ? InstalledVersions::getInstallPath($package) : null
             );
             if ($root === null) {

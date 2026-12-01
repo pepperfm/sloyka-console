@@ -44,7 +44,7 @@ Targets:
 | make:dto | app/DTO |
 | make:page (Vue only) | resources/js/Pages |
 
-Controller has an invokable HTTP Response stub (register explicitly as [Controller::class, '__invoke']), middleware implements the actual HTTP `MiddlewareContract` interface, DTO is a plain readonly class; model/service/repository are plain PHP classes without ORM, properties or mandatory interfaces. Vue page is a minimal Nuxt UI component. There is no automatic routing, registry or export editing: register a route to a controller, add the page name in routes/pages.php and return Page::render('Admin/Dashboard'). For typed props, implement `PagePropsContract` in a DTO, register the class with the page and select it explicitly in type-exports.php; run php bake types:generate. Literal pages require no typed export.
+Controller has an invokable HTTP Response stub (register explicitly as [Controller::class, '__invoke']), middleware implements the actual HTTP `MiddlewareContract` interface, DTO is a plain readonly class; model/service/repository are plain PHP classes without ORM, properties or mandatory interfaces. Vue page is a minimal Nuxt UI component. There is no automatic routing, registry or export editing: register a route to a controller, add the page name in routes/pages.php and return Page::render('Admin/Dashboard'). For typed props, implement `Arrayable` in a DTO, register the class with the page and select it explicitly in type-exports.php; run php bake types:generate. Literal pages require no typed export.
 
 ## Filesystem safety
 
@@ -64,4 +64,4 @@ After installing Composer dependencies, run:
 
 Codex is the default (.agents/skills); Claude Code uses .claude/skills. The commands copy versioned Markdown skills from the installed Sloyka modules only, without bootstrapping the app or using the network. Commit the copied skills and .sloyka-skills.json together if sharing project instructions. Updates replace only unmodified, previously managed SKILL.md files; customized and existing unmanaged skills are preserved. Skills for unavailable modules are reported for manual review, not deleted. AGENTS.md and other user instructions are never changed.
 
-Source snapshot: 9c0ae15de499872f82080a886a717d0f6323d33c
+Source snapshot: 2ca60eb2285bd7c4110ee6e938ceb1f3f0320ff8
