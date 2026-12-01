@@ -54,4 +54,14 @@ The threat model is an owner-controlled project, not a hostile directory concurr
 
 New applications with bootstrap/app.php use package-owned Runtime scripts for the local server, type generation and migrations. No application-level router.php or bin scripts are required. The application owns the front controller, module composition, route/export declarations and database configuration. Bake reports the installed Composer package version.
 
-Source snapshot: 5fb475a0b92577ae217087894549d4cfa9cc8995
+## AI skills
+
+After installing Composer dependencies, run:
+
+    php bake ai:install
+    php bake ai:update
+    php bake ai:install --agent=claude
+
+Codex is the default (.agents/skills); Claude Code uses .claude/skills. The commands copy versioned Markdown skills from the installed Sloyka modules only, without bootstrapping the app or using the network. Commit the copied skills and .sloyka-skills.json together if sharing project instructions. Updates replace only unmodified, previously managed SKILL.md files; customized and existing unmanaged skills are preserved. Skills for unavailable modules are reported for manual review, not deleted. AGENTS.md and other user instructions are never changed.
+
+Source snapshot: 9c0ae15de499872f82080a886a717d0f6323d33c
