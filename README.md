@@ -8,13 +8,13 @@ The generated root entrypoint registers HTTP or Vue server commands and selects 
 
     Bake::application(__DIR__, vue: true, types: true, migrations: true, generators: true, diagnostics: true)
 
-The legacy Bake::application(root, vue) signature retains its previous command list and defaults. Explicit types/migrations capabilities also require the corresponding installed package and script; they never inspect database configuration. Scaffolding is opt-in and targets the new App\ → app/ layout.
+The legacy Bake::application(root, vue) signature retains its previous command list and defaults. Explicit types/migrations capabilities also require the corresponding installed package and application declarations/config files; they never evaluate database configuration. Scaffolding is opt-in and targets the new App\ → app/ layout.
 
 - php bake list / help: no application bootstrap or database.
 - php bake serve: local PHP server; --port (HTTP 8000, Vue 45174).
 - php bake dev: HTTP server or Vue PHP + Vite via Bun; --port and --vite-port (45173 by default).
 - php bake types:generate [--check]: explicit exports, available when enabled.
-- php bake migrate [version] [--dry-run], migrate:status, migrate:sync: owner environment only.
+- php bake migrate [version] [--dry-run] [--allow-no-migration], migrate:status, migrate:sync: owner environment only.
 
 Explicit diagnostics capability adds --debug to serve/dev for new starters only. A valid SLOYKA_APP_DEBUG=1 also opts in; --debug overrides 0, invalid values fail before starting a process. For Vue, Bake removes the app debug variable from the shared Bun environment and selects the dev:php:debug script, which enables the flag for PHP only. No debug flag is inferred from Vite origin or build commands. Do not use reverse proxies or tunnels with debug. Legacy Bake consumers retain their original options and environment.
 
@@ -52,4 +52,6 @@ Generation requires ext-posix and a canonical, owner-controlled application root
 
 The threat model is an owner-controlled project, not a hostile directory concurrently writable by another process with the same UID. Portable PHP filesystem checks and exclusive creation do not guarantee race-proof path traversal protection under such hostile mutation.
 
-Source snapshot: 237214b2b0be018c5c920c1128abebcb64dc7bb8
+New applications with bootstrap/app.php use package-owned Runtime scripts for the local server, type generation and migrations. No application-level router.php or bin scripts are required. The application owns the front controller, module composition, route/export declarations and database configuration. Bake reports the installed Composer package version.
+
+Source snapshot: 762950aad61f1771395d15bf786bf33dac7b4792
