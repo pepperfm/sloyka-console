@@ -52,4 +52,4 @@ Generation requires ext-posix and a canonical, owner-controlled application root
 
 The threat model is an owner-controlled project, not a hostile directory concurrently writable by another process with the same UID. Portable PHP filesystem checks and exclusive creation do not guarantee race-proof path traversal protection under such hostile mutation.
 
-Source snapshot: acd06daea009cda07ffb5b8eb6a3c6830b360885
+Source snapshot: 237214b2b0be018c5c920c1128abebcb64dc7bb8
