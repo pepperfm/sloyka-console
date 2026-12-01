@@ -54,4 +54,4 @@ The threat model is an owner-controlled project, not a hostile directory concurr
 
 New applications with bootstrap/app.php use package-owned Runtime scripts for the local server, type generation and migrations. No application-level router.php or bin scripts are required. The application owns the front controller, module composition, route/export declarations and database configuration. Bake reports the installed Composer package version.
 
-Source snapshot: b4c9f4b9c0476c2bf65d14b435b8a3443692e069
+Source snapshot: 5fb475a0b92577ae217087894549d4cfa9cc8995
